@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Grid2x2, Images, LogOut, Tag, Upload } from "lucide-react";
+import BrandLogo from "@/components/BrandLogo";
 
 const navItems = [
   { name: "Dashboard", href: "/admin/dashboard", icon: Grid2x2 },
@@ -14,11 +15,9 @@ export default function AdminLayout({ children, activeItem = "Dashboard", headin
       <div className="mx-auto flex max-w-[1600px] gap-6 p-4 lg:p-6">
         <aside className="hidden w-72 shrink-0 rounded-[30px] border border-[#f0dcc0] bg-[linear-gradient(180deg,#fff7eb,#fffdf8)] p-5 lg:block">
           <div className="mb-8 flex items-center gap-3 px-2">
-            <div className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-[#f8dde5] via-[#fff7eb] to-[#d4af66] shadow-sm">
-              <span className="text-sm font-semibold tracking-[0.2em] text-[#37413f]">A</span>
-            </div>
+            <BrandLogo className="h-11 w-[66px] rounded-xl border border-[#f0dcc0] bg-white p-1 shadow-sm" />
             <div>
-              <p className="text-sm font-semibold tracking-[0.2em]">AURELIA</p>
+              <p className="text-sm font-semibold tracking-[0.08em]">Shoba Collection</p>
               <p className="text-[10px] uppercase tracking-[0.35em] text-[#7a5e36]">admin</p>
             </div>
           </div>

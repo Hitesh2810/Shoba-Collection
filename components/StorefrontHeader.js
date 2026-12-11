@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { Home, Search, ShoppingCart, Star, X } from "lucide-react";
+import { Home, Search, ShoppingCart, X } from "lucide-react";
+import BrandLogo from "@/components/BrandLogo";
 import { useStorefront } from "@/components/StorefrontProvider";
 
 function SearchBox({ mobile = false }) {
@@ -56,14 +57,11 @@ export default function StorefrontHeader() {
     <header className="sticky top-0 z-30 border-b border-[#f0dcc0] bg-[#fffdf8]/95 shadow-[0_8px_30px_rgba(83,59,35,0.04)] backdrop-blur-md">
       <div className="mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between gap-3">
-          <Link href="/" className="flex shrink-0 items-center gap-3" aria-label="Aurelia Atelier home">
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-[#f8dde5] via-[#fff7eb] to-[#d4af66] shadow-sm">
-              <Star className="h-5 w-5 text-[#7a5e36]" />
-            </div>
-            <div>
-              <p className="text-base font-semibold tracking-[0.2em] text-[#292522] sm:text-lg">AURELIA</p>
-              <p className="text-[10px] uppercase tracking-[0.35em] text-[#7a5e36]">atelier</p>
-            </div>
+          <Link href="/" className="flex shrink-0 items-center gap-3" aria-label="Shoba Collection home">
+            <BrandLogo className="h-11 w-[66px] rounded-xl border border-[#f0dcc0] bg-white p-1 shadow-sm" />
+            <span className="text-base font-semibold tracking-[0.12em] text-[#292522] sm:text-lg">
+              Shoba Collection
+            </span>
           </Link>
 
           <nav className="hidden items-center gap-6 text-sm font-medium text-[#584f49] xl:flex">

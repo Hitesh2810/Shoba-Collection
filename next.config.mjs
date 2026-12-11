@@ -14,6 +14,11 @@ const nextConfig = {
         protocol: "https",
         hostname: "plus.unsplash.com",
       },
+      {
+        protocol: "https",
+        hostname: "i.postimg.cc",
+        pathname: "/FzD2TwMY/Shoba-Collection-Luxury-Emblem.png",
+      },
     ],
   },
     partialPrefetching: false,

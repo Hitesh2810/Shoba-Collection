@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { ArrowDown, Sparkles, Star } from "lucide-react";
+import { ArrowDown, Sparkles } from "lucide-react";
 import ImageGallery from "@/components/ImageGallery";
+import BrandLogo from "@/components/BrandLogo";
 import StorefrontHeader from "@/components/StorefrontHeader";
 import { useStorefront } from "@/components/StorefrontProvider";
 import { categoryCatalog } from "@/lib/catalog-data";
@@ -127,7 +128,7 @@ export default function HomePage() {
       {!searchQuery.trim() ? (
         <section id="featured" className="mx-auto max-w-7xl px-4 pb-8 pt-10 sm:px-6 lg:px-8">
           <div className="mb-8">
-            <p className="text-xs uppercase tracking-[0.28em] text-[#7a5e36]">Aurelia highlights</p>
+            <p className="text-xs uppercase tracking-[0.28em] text-[#7a5e36]">Shoba Collection highlights</p>
             <h2 className="mt-2 text-3xl font-semibold text-[#292522]">Featured pieces</h2>
           </div>
           <ProductSectionContent
@@ -175,10 +176,8 @@ export default function HomePage() {
       <footer id="about" className="border-t border-[#f0dcc0] bg-[#fff7eb]">
         <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-8 text-sm text-[#5c544d] sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-[#f8dde5] to-[#d4af66] text-[#362f2a]">
-              <Star className="h-4 w-4" />
-            </div>
-            <p className="font-semibold text-[#292522]">AURELIA Atelier</p>
+            <BrandLogo className="h-9 w-[54px] rounded-lg border border-[#f0dcc0] bg-white p-1" />
+            <p className="font-semibold text-[#292522]">Shoba Collection</p>
           </div>
           <p>Timeless pieces, thoughtfully crafted.</p>
         </div>

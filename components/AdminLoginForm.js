@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Eye, EyeOff, LockKeyhole, Sparkles } from "lucide-react";
+import { Eye, EyeOff, LockKeyhole } from "lucide-react";
+import BrandLogo from "@/components/BrandLogo";
 
 export default function AdminLoginForm() {
   const [showPassword, setShowPassword] = useState(false);
@@ -41,14 +42,8 @@ export default function AdminLoginForm() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-[radial-gradient(circle_at_top,_rgba(248,221,229,0.7),transparent_20%),linear-gradient(135deg,#fffdf8,#fff7eb)] px-4 py-10">
       <div className="w-full max-w-md rounded-[30px] border border-[#f0dcc0] bg-white/80 p-7 shadow-[0_30px_90px_rgba(92,63,32,0.12)] backdrop-blur-md">
-        <div className="mb-6 flex items-center justify-center gap-3 text-center">
-          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-[#f8dde5] via-[#fff7eb] to-[#d4af66] shadow-sm">
-            <Sparkles className="h-5 w-5 text-[#7a5e36]" />
-          </div>
-          <div>
-            <p className="text-xs uppercase tracking-[0.3em] text-[#7a5e36]">AURELIA</p>
-            <p className="text-[10px] uppercase tracking-[0.35em] text-[#7a5e36]">atelier</p>
-          </div>
+        <div className="mb-6 flex justify-center">
+          <BrandLogo className="h-20 w-28 rounded-2xl border border-[#f0dcc0] bg-white p-2 shadow-sm" />
         </div>
 
         <div className="mb-8 text-center">

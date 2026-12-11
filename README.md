@@ -1,6 +1,10 @@
-# ✨ AURELIA Atelier
+# ✨ Shoba Collection
 
-<h1 align="center">💎 AURELIA Atelier</h1>
+<h1 align="center">💎 Shoba Collection</h1>
+
+<p align="center">
+  <img src="https://i.postimg.cc/FzD2TwMY/Shoba-Collection-Luxury-Emblem.png" alt="Shoba Collection logo" width="220" />
+</p>
 
 <p align="center">
   <strong>A graceful home for a carefully curated jewellery collection.</strong>
@@ -23,11 +27,11 @@
 
 ## 🌸 About the Project
 
-**AURELIA Atelier** is a modern jewellery catalogue platform designed to bring elegance and simplicity to jewellery browsing and inventory management.
+**Shoba Collection** is a modern jewellery catalogue platform designed to bring elegance and simplicity to jewellery browsing and inventory management.
 
 Featuring a beautiful customer-facing storefront and a secure administration workspace, the application makes it easy to explore jewellery collections, manage product images, organise suppliers, track costs, and maintain structured product codes.
 
-From browsing exquisite collections to managing thousands of catalogue images, AURELIA Atelier brings everything together in one place.
+From browsing exquisite collections to managing thousands of catalogue images, Shoba Collection brings everything together in one place.
 
 ---
 
@@ -98,7 +102,7 @@ Choose between cloud-powered storage and local development.
 
 ## 🚀 Getting Started
 
-Follow these steps to run AURELIA Atelier locally.
+Follow these steps to run Shoba Collection locally.
 
 ### 📋 Prerequisites
 
@@ -112,7 +116,7 @@ Make sure you have the following installed:
 
 ```bash
 git clone <your-repository-url>
-cd Shoba Collection
+cd <repository-folder>
 ```
 
 ### 2️⃣ Install Dependencies
@@ -204,7 +208,7 @@ Product codes are automatically generated based on the selected category.
 
 ## ☁️ Supabase Configuration
 
-AURELIA Atelier supports hosted PostgreSQL and cloud image storage through Supabase.
+Shoba Collection supports hosted PostgreSQL and cloud image storage through Supabase.
 
 ### 1️⃣ Create a Supabase Project
 
@@ -264,7 +268,7 @@ ADMIN_SESSION_SECRET=replace-with-a-long-random-secret
 
 ## 🏷️ Product Code Management
 
-AURELIA Atelier uses structured category-based product codes.
+Shoba Collection uses structured category-based product codes.
 
 **Internal format:**
 
@@ -308,7 +312,7 @@ Internal codes are shortened for a cleaner storefront experience.
 ## 📂 Project Structure
 
 ```text
-aurelia-atelier/
+shoba-collection/
 │
 ├── app/
 │   ├── admin/

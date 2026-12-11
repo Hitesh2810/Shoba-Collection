@@ -27,7 +27,7 @@ export default function CartPage() {
 
         <div className="mt-7 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-xs uppercase tracking-[0.28em] text-[#7a5e36]">Aurelia Atelier</p>
+            <p className="text-xs uppercase tracking-[0.28em] text-[#7a5e36]">Shoba Collection</p>
             <h1 className="mt-2 text-3xl font-semibold text-[#292522] sm:text-4xl">Your shopping cart</h1>
           </div>
           {cartLoaded && cartItems.length > 0 ? (

@@ -4,7 +4,8 @@ import { createContext, useContext, useState, useSyncExternalStore } from "react
 import { getStorefrontProductName } from "@/lib/storefront-products";
 
 const StorefrontContext = createContext(null);
-const cartStorageKey = "aurelia-cart-v1";
+const cartStorageKey = "shoba-collection-cart-v1";
+const legacyCartStorageKey = "aurelia-cart-v1";
 const emptyCart = [];
 const serverCartSnapshot = { items: emptyCart, loaded: false };
 const cartListeners = new Set();
@@ -24,7 +25,9 @@ function isValidCartItem(item) {
 
 function readCartFromStorage() {
   try {
-    const savedCart = window.localStorage.getItem(cartStorageKey);
+    const savedCart =
+      window.localStorage.getItem(cartStorageKey) ||
+      window.localStorage.getItem(legacyCartStorageKey);
     if (savedCart) {
       const parsedCart = JSON.parse(savedCart);
       if (Array.isArray(parsedCart)) {
@@ -48,7 +51,7 @@ function notifyCartListeners() {
 }
 
 function handleStorageChange(event) {
-  if (event.key !== cartStorageKey) return;
+  if (event.key !== cartStorageKey && event.key !== legacyCartStorageKey) return;
   cartSnapshot = readCartFromStorage();
   notifyCartListeners();
 }
@@ -68,6 +71,7 @@ function updateCart(update) {
   cartSnapshot = next;
   try {
     window.localStorage.setItem(cartStorageKey, JSON.stringify(next.items));
+    window.localStorage.removeItem(legacyCartStorageKey);
   } catch (error) {
     console.error("Unable to save the shopping cart:", error);
   }
