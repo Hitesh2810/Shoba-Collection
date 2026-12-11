@@ -6,7 +6,7 @@ import ImageGallery from "@/components/ImageGallery";
 import StorefrontHeader from "@/components/StorefrontHeader";
 import { useStorefront } from "@/components/StorefrontProvider";
 import { categoryCatalog } from "@/lib/catalog-data";
-import { getStorefrontProductSearchText } from "@/lib/storefront-products";
+import { matchesStorefrontProductSearch } from "@/lib/storefront-products";
 
 function ProductSectionContent({ isLoading, error, items, emptyMessage }) {
   if (isLoading && !items.length) {
@@ -73,8 +73,7 @@ export default function HomePage() {
     const normalized = searchQuery.trim().toLowerCase();
     return images.filter((image) => {
       const matchesCategory = category === "All" || image.category === category;
-      const matchesQuery =
-        !normalized || getStorefrontProductSearchText(image).includes(normalized);
+      const matchesQuery = matchesStorefrontProductSearch(image, normalized);
       return matchesCategory && matchesQuery;
     });
   }, [category, images, searchQuery]);
@@ -125,18 +124,20 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="featured" className="mx-auto max-w-7xl px-4 pb-8 pt-10 sm:px-6 lg:px-8">
-        <div className="mb-8">
-          <p className="text-xs uppercase tracking-[0.28em] text-[#7a5e36]">Aurelia highlights</p>
-          <h2 className="mt-2 text-3xl font-semibold text-[#292522]">Featured pieces</h2>
-        </div>
-        <ProductSectionContent
-          isLoading={isLoading}
-          error={loadError}
-          items={featuredImages}
-          emptyMessage={searchQuery.trim() ? "No featured pieces match your search." : emptyMessage}
-        />
-      </section>
+      {!searchQuery.trim() ? (
+        <section id="featured" className="mx-auto max-w-7xl px-4 pb-8 pt-10 sm:px-6 lg:px-8">
+          <div className="mb-8">
+            <p className="text-xs uppercase tracking-[0.28em] text-[#7a5e36]">Aurelia highlights</p>
+            <h2 className="mt-2 text-3xl font-semibold text-[#292522]">Featured pieces</h2>
+          </div>
+          <ProductSectionContent
+            isLoading={isLoading}
+            error={loadError}
+            items={featuredImages}
+            emptyMessage={emptyMessage}
+          />
+        </section>
+      ) : null}
 
       <section id="collection" className="mx-auto max-w-7xl px-4 pb-20 pt-10 sm:px-6 lg:px-8">
         <div className="mb-8 flex flex-col items-start justify-between gap-4 lg:flex-row lg:items-end">
