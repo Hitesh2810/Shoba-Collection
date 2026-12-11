@@ -112,7 +112,7 @@ Make sure you have the following installed:
 
 ```bash
 git clone <your-repository-url>
-cd aurelia-atelier
+cd Shoba Collection
 ```
 
 ### 2️⃣ Install Dependencies
