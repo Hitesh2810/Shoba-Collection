@@ -30,7 +30,7 @@ export default function ImageCard({ item, onOpen }) {
       </button>
       <div className="flex items-center justify-between gap-3 bg-white px-4 pb-4 pt-2">
         <div>
-          <p className="text-xs uppercase tracking-[0.16em] text-[#8a7d73]">Retail price</p>
+          <p className="text-xs uppercase tracking-[0.16em] text-[#8a7d73]">Price</p>
           <p className="mt-1 text-base font-semibold text-[#7a5e36]">
             {hasRetailCost ? formatCurrency(retailCost) : "Price unavailable"}
           </p>

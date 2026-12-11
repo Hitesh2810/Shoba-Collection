@@ -49,7 +49,7 @@ export default function ImageGallery({ items = [], emptyMessage }) {
                 <p className="text-xl font-semibold text-[#292522]">{getStorefrontProductName(selectedImage)}</p>
                 <p className="text-sm text-[#5c544d]">{selectedImage.category} <span className="px-1">·</span> {getPublicImageCode(selectedImage)}</p>
                 <p className="mt-2 text-base font-semibold text-[#7a5e36]">
-                  Retail price: {Number(selectedImage.retailCost) > 0 ? formatCurrency(selectedImage.retailCost) : "Price unavailable"}
+                  Price: {Number(selectedImage.retailCost) > 0 ? formatCurrency(selectedImage.retailCost) : "Price unavailable"}
                 </p>
               </div>
               <button
